@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Vite;
 use Tests\TestCase;
 
 /*
@@ -16,7 +17,10 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
-    ->in('Feature');
+    ->in('Feature', 'Browser');
+
+// Browser tests use the built files, even while `npm run dev` is running. Run `npm run build` first.
+pest()->beforeEach(fn () => Vite::useHotFile(storage_path('framework/testing/vite.hot')))->in('Browser');
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +48,32 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/** Open a page on a phone with a touch screen, 390px wide. */
+function visitOnPhone(string $url): mixed
 {
-    // ..
+    return visit($url)->on()->mobile()->resize(390, 844);
+}
+
+/** Open a page on a desktop, 1440px wide. */
+function visitOnDesktop(string $url): mixed
+{
+    return visit($url)->resize(1440, 900);
+}
+
+/** A script that measures one side or dimension of the first element matching a selector. */
+function measure(string $selector, string $dimension): string
+{
+    return "document.querySelector('{$selector}').getBoundingClientRect().{$dimension}";
+}
+
+/** A script that reads one of the first matching element's computed styles. */
+function styleOf(string $selector, string $property): string
+{
+    return "getComputedStyle(document.querySelector('{$selector}')).{$property}";
+}
+
+/** Wait until everything that is sliding or fading has stopped. */
+function waitForAnimations(mixed $page): void
+{
+    $page->script('Promise.all(document.getAnimations().map((animation) => animation.finished)).then(() => true)');
 }
