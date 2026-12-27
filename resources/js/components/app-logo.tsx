@@ -1,20 +1,30 @@
-import { usePage } from '@inertiajs/react';
+import { cn } from '@/lib/utils';
 
-import AppLogoIcon from '@/components/app-logo-icon';
-
-export default function AppLogo() {
-    const { name } = usePage().props;
-
+/**
+ * The "OptiGo. Planner" logo, which shortens to "O." while the sidebar is collapsed to icons.
+ */
+export default function AppLogo({ className }: { className?: string }) {
     return (
-        <>
-            <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                <AppLogoIcon className="size-5 fill-current text-white dark:text-black" />
-            </div>
-            <div className="ml-1 grid flex-1 text-left text-sm">
-                <span className="mb-0.5 truncate leading-tight font-semibold">
-                    {name}
-                </span>
-            </div>
-        </>
+        <span
+            className={cn(
+                'font-logo text-[17px] leading-normal tracking-[-0.02em] whitespace-nowrap',
+                className,
+            )}
+        >
+            <span className="sr-only">OptiGo Planner</span>
+            <span
+                aria-hidden="true"
+                className="group-data-[collapsible=icon]:hidden"
+            >
+                <strong className="font-bold">OptiGo.</strong>{' '}
+                <span className="text-muted-foreground">Planner</span>
+            </span>
+            <strong
+                aria-hidden="true"
+                className="hidden font-bold group-data-[collapsible=icon]:inline"
+            >
+                O.
+            </strong>
+        </span>
     );
 }
