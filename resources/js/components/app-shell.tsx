@@ -5,5 +5,9 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 export function AppShell({ children }: { children: ReactNode }) {
     const isOpen = usePage().props.sidebarOpen;
 
-    return <SidebarProvider defaultOpen={isOpen}>{children}</SidebarProvider>;
+    return (
+        <SidebarProvider defaultOpen={isOpen} className="max-md:flex-col">
+            {children}
+        </SidebarProvider>
+    );
 }
