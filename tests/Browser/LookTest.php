@@ -1,6 +1,11 @@
 <?php
 
+use App\Models\User;
+
 const DIALOG = '[role="dialog"]';
+
+// Every address leads to setup until there is an account.
+beforeEach(fn () => User::factory()->create());
 
 test('a device set to dark sees the light theme', function () {
     $page = visit('/look')->inDarkMode();

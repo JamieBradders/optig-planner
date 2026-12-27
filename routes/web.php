@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\SetupController;
+use App\Http\Middleware\EnsureSetupIsOpen;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -7,7 +9,12 @@ use Inertia\Response;
 // Someone who isn't signed in is sent on from Today to sign in.
 Route::redirect('/', '/today')->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(EnsureSetupIsOpen::class)->group(function () {
+    Route::get('setup', [SetupController::class, 'create'])->name('setup');
+    Route::post('setup', [SetupController::class, 'store'])->name('setup.store');
+});
+
+Route::middleware('auth')->group(function () {
     Route::inertia('today', 'today')->name('today');
     Route::inertia('calendar', 'calendar')->name('calendar');
     Route::inertia('chores', 'chores')->name('chores');
