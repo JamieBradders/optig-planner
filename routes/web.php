@@ -4,10 +4,15 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
 
-Route::inertia('/', 'welcome')->name('home');
+// Someone who isn't signed in is sent on from Today to sign in.
+Route::redirect('/', '/today')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    Route::inertia('today', 'today')->name('today');
+    Route::inertia('calendar', 'calendar')->name('calendar');
+    Route::inertia('chores', 'chores')->name('chores');
+    Route::inertia('lists', 'lists')->name('lists');
+    Route::inertia('family', 'family')->name('family');
 });
 
 // Every shared control on one page, for comparing with the design while developing.

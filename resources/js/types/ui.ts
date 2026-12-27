@@ -3,6 +3,9 @@ import type { BreadcrumbItem } from '@/types/navigation';
 
 export type AppLayoutProps = {
     children: ReactNode;
+    title?: string;
+    /** The column a large title lines up with on a desktop. Leave out for a small title beside the sidebar's button. */
+    titleWidth?: 'list' | 'family';
     breadcrumbs?: BreadcrumbItem[];
 };
 
