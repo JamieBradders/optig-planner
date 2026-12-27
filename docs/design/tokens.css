@@ -1,0 +1,115 @@
+/*
+ * OptiGo Planner design tokens, for Tailwind 4 and shadcn/ui.
+ *
+ * Merge into resources/css/app.css. Replace the starter kit's :root values and add the rest.
+ * The values come from DESIGN.md and TASKS-DESIGN.md. Light theme only: no dark theme has been designed.
+ *
+ * Fonts: self-host Inter (400, 500, 600, 700) and DM Sans (400, 700). Don't load them from a font service.
+ */
+
+:root {
+  /* shadcn/ui names */
+  --background: #ffffff;
+  --foreground: #242422;
+  --card: #ffffff;
+  --card-foreground: #242422;
+  --popover: #ffffff;
+  --popover-foreground: #242422;
+  --primary: #242422;
+  --primary-foreground: #ffffff;
+  --secondary: #f8f8f6;
+  --secondary-foreground: #242422;
+  --muted: #f8f8f6;
+  --muted-foreground: #696864;
+  --accent: rgba(36, 36, 34, 0.06);
+  --accent-foreground: #242422;
+  --destructive: #c0352b;
+  --destructive-foreground: #ffffff;
+  --border: #eaeae7;
+  --input: #dcdbd7;
+  --ring: #3b78c4;
+  --radius: 6px;
+  --sidebar: #f7f7f5;
+  --sidebar-foreground: #242422;
+  --sidebar-primary: #242422;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ebebe8;
+  --sidebar-accent-foreground: #242422;
+  --sidebar-border: #eaeae7;
+  --sidebar-ring: #3b78c4;
+
+  /* OptiGo names */
+  --primary-hovered: #42423f;
+  --panel: #f8f8f6;
+  --panel-chosen: #f7f7f5;
+  --text-soft: #55544f;
+  --danger-text: #b32f25;
+  --late: #b8322a;
+  --soon: #955800;
+  --success-text: #2a5b3d;
+  --checkbox-border: #8f8e89;
+  --checkbox-border-disabled: #c9c8c3;
+  --today: #ecebe8;
+  --scrim: rgba(28, 28, 26, 0.42);
+  --list-groceries: #3e7f57;
+  --list-todos: #a8790f;
+  --list-own: #3b78a8;
+
+  --shadow-card: 0 0 0 1px rgba(36, 36, 34, 0.08), 0 1px 2px rgba(36, 36, 34, 0.05);
+  --shadow-dialog: 0 0 0 1px rgba(36, 36, 34, 0.06), 0 24px 60px -12px rgba(28, 28, 26, 0.35);
+  --shadow-menu: 0 0 0 1px rgba(36, 36, 34, 0.1), 0 8px 24px -6px rgba(28, 28, 26, 0.22);
+}
+
+/*
+ * Person colours. Store the colour's name on the person, then put it on any element about them:
+ *   <li data-colour="sky" class="bg-person-soft text-person-ink">
+ * "family" is for the whole family and can't be chosen for a person.
+ */
+[data-colour='family'] { --person-bg: #dfeee3; --person-text: #2a5b3d; --person-dot: #5e9f78; --person-soft: #f5faf6; --person-ink: #2a5b3d; --person-track: #dfeee3; }
+[data-colour='sky']    { --person-bg: #ddedf8; --person-text: #1f557d; --person-dot: #4a9bd4; --person-soft: #f3f9fd; --person-ink: #1f557d; --person-track: #ddedf8; }
+[data-colour='indigo'] { --person-bg: #e3e6f8; --person-text: #3e4691; --person-dot: #7480d1; --person-soft: #f7f8fd; --person-ink: #3e4691; --person-track: #e3e6f8; }
+[data-colour='purple'] { --person-bg: #ece5f4; --person-text: #59407a; --person-dot: #9a7cbf; --person-soft: #faf8fc; --person-ink: #59407a; --person-track: #ece5f4; }
+[data-colour='pink']   { --person-bg: #f9e4ee; --person-text: #8a2e5c; --person-dot: #d56a9f; --person-soft: #fdf6f9; --person-ink: #8a2e5c; --person-track: #f9e4ee; }
+[data-colour='red']    { --person-bg: #fae5e4; --person-text: #8a3230; --person-dot: #d9574e; --person-soft: #fdf7f6; --person-ink: #8a3230; --person-track: #fae5e4; }
+[data-colour='orange'] { --person-bg: #fae7d9; --person-text: #85451a; --person-dot: #de8240; --person-soft: #fdf7f2; --person-ink: #85451a; --person-track: #fae7d9; }
+[data-colour='yellow'] { --person-bg: #f9efd2; --person-text: #6b5012; --person-dot: #d1a126; --person-soft: #fdfaf0; --person-ink: #6b5012; --person-track: #f9efd2; }
+[data-colour='brown']  { --person-bg: #eee5dc; --person-text: #6a4a2c; --person-dot: #a67c52; --person-soft: #faf7f4; --person-ink: #6a4a2c; --person-track: #eee5dc; }
+
+/* Deep colours. White text on bg, and ink for coloured text on soft or white. */
+[data-colour='sky-deep'] { --person-bg: #0a5f8f; --person-text: #ffffff; --person-dot: #0a5f8f; --person-soft: #f3f9fd; --person-ink: #0a5f8f; --person-track: #ddedf8; }
+[data-colour='indigo-deep'] { --person-bg: #2b379b; --person-text: #ffffff; --person-dot: #2b379b; --person-soft: #f7f8fd; --person-ink: #2b379b; --person-track: #e3e6f8; }
+[data-colour='purple-deep'] { --person-bg: #5f2a94; --person-text: #ffffff; --person-dot: #5f2a94; --person-soft: #faf8fc; --person-ink: #5f2a94; --person-track: #ece5f4; }
+[data-colour='pink-deep'] { --person-bg: #a0195f; --person-text: #ffffff; --person-dot: #a0195f; --person-soft: #fdf6f9; --person-ink: #a0195f; --person-track: #f9e4ee; }
+[data-colour='red-deep'] { --person-bg: #9c1b1b; --person-text: #ffffff; --person-dot: #9c1b1b; --person-soft: #fdf7f6; --person-ink: #9c1b1b; --person-track: #fae5e4; }
+[data-colour='orange-deep'] { --person-bg: #b34a0c; --person-text: #ffffff; --person-dot: #b34a0c; --person-soft: #fdf7f2; --person-ink: #b34a0c; --person-track: #fae7d9; }
+[data-colour='yellow-deep'] { --person-bg: #7d6200; --person-text: #ffffff; --person-dot: #7d6200; --person-soft: #fdfaf0; --person-ink: #7d6200; --person-track: #f9efd2; }
+[data-colour='brown-deep'] { --person-bg: #4a3222; --person-text: #ffffff; --person-dot: #4a3222; --person-soft: #faf7f4; --person-ink: #4a3222; --person-track: #eee5dc; }
+
+/* Someone who has been removed. Not a choice in the picker. */
+[data-colour='removed'] { --person-bg: #ecebe8; --person-text: #55544f; --person-dot: #8f8e89; --person-soft: #f8f8f6; --person-ink: #55544f; --person-track: #ecebe8; }
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-logo: 'DM Sans', 'Inter', ui-sans-serif, sans-serif;
+
+  --color-primary-hovered: var(--primary-hovered);
+  --color-panel: var(--panel);
+  --color-panel-chosen: var(--panel-chosen);
+  --color-text-soft: var(--text-soft);
+  --color-danger-text: var(--danger-text);
+  --color-late: var(--late);
+  --color-soon: var(--soon);
+  --color-success-text: var(--success-text);
+  --color-today: var(--today);
+  --color-scrim: var(--scrim);
+  --color-list-groceries: var(--list-groceries);
+  --color-list-todos: var(--list-todos);
+  --color-list-own: var(--list-own);
+
+  --color-person-bg: var(--person-bg);
+  --color-person: var(--person-text);
+  --color-person-dot: var(--person-dot);
+  --color-person-soft: var(--person-soft);
+  --color-person-ink: var(--person-ink);
+  --color-person-track: var(--person-track);
+}
