@@ -1,9 +1,9 @@
 <?php
 
 /*
- * Submits setup once, in a process of its own, for tests/Feature/Setup/SimultaneousClaimTest.php.
+ * Submits a form once, in a process of its own, for tests/Support/SimultaneousRequests.php.
  *
- * Usage: php submit-setup.php <email> <file to create when about to write>
+ * Usage: php submit-request.php <path> <the form's fields, as JSON> <file to create when about to write>
  */
 
 use Illuminate\Contracts\Http\Kernel;
@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-[, $email, $readyFile] = $argv;
+[, $path, $fields, $readyFile] = $argv;
 
 require __DIR__.'/../../vendor/autoload.php';
 
@@ -20,16 +20,12 @@ $kernel = $app->make(Kernel::class);
 $kernel->bootstrap();
 
 DB::connection()->beforeExecuting(function (string $query) use ($readyFile): void {
-    if (str_starts_with(strtolower($query), 'insert')) {
+    if (preg_match('/^(insert|update)/i', $query) === 1) {
         touch($readyFile);
     }
 });
 
-$response = $kernel->handle(Request::create('/setup', 'POST', [
-    'name' => 'Sam',
-    'email' => $email,
-    'password' => '12345678',
-]));
+$response = $kernel->handle(Request::create($path, 'POST', json_decode($fields, true)));
 
 echo json_encode([
     'status' => $response->getStatusCode(),

@@ -114,7 +114,7 @@ Agreed after the pictures were drawn. Where a picture disagrees with this list, 
 - **Edit pencils** on rows are always visible on touch screens. With a mouse, they appear when the row is
   hovered or the pencil has focus.
 - **Undo or confirm:** clearing or deleting list items happens at once and offers Undo. Everything else
-  that can't be undone asks first.
+  that can't be undone asks first, except renewing an invite. That happens at once, because the new link can simply be sent.
 
 ## Navigation
 

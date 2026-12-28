@@ -70,6 +70,7 @@ export function NavMain() {
                             <PersonAvatar
                                 initials={initialsOf(person, people)}
                                 colour={person.colour}
+                                isInvited={person.isInvited}
                                 className="-ml-0.75 size-5.5 text-[10px]"
                             />
                             <span className="min-w-0 truncate">

@@ -7,15 +7,6 @@ use App\Models\Person;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
-/** Sign in as someone in the family. */
-function signInAs(Role $role, PersonColour $colour = PersonColour::Sky): Person
-{
-    $person = Person::factory()->for(User::factory())->create(['name' => 'Sam', 'role' => $role, 'colour' => $colour]);
-    test()->actingAs($person->user);
-
-    return $person;
-}
-
 /**
  * What an adult fills in to add a child.
  *
@@ -64,8 +55,8 @@ test('details that are missing or wrong are explained', function (array $details
     'a colour someone has' => [['colour' => 'sky'], 'colour', 'That colour has just been taken. Choose another.'],
     'a birthday that is not a date' => [['birthday' => '2019-02-30'], 'birthday', 'Enter a real date.'],
     'a year still being typed' => [['birthday' => '0019-01-08'], 'birthday', 'Check the year.'],
-    'an adult, who needs an invite' => [['role' => 'adult'], 'role', 'Only a child can be added without an invite.'],
-    'a teenager, who needs an invite' => [['role' => 'teenager'], 'role', 'Only a child can be added without an invite.'],
+    'no role' => [['role' => null], 'role', 'Choose what they can do.'],
+    'a role that does not exist' => [['role' => 'owner'], 'role', 'Choose what they can do.'],
 ]);
 
 test('a birthday can be today where the family lives, but not later', function () {
@@ -84,8 +75,8 @@ test('two people added at the same moment can not share a colour', function () {
     $isFirst = true;
 
     // Someone else's child is saved after this one was checked, and just before it is written.
-    DB::connection()->beforeExecuting(function (string $query) use (&$isFirst): void {
-        if ($isFirst && str_starts_with($query, 'insert into "people"')) {
+    DB::connection()->beforeStartingTransaction(function () use (&$isFirst): void {
+        if ($isFirst) {
             $isFirst = false;
             Person::factory()->create(['name' => 'Nora', 'colour' => PersonColour::Orange]);
         }

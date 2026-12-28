@@ -17,8 +17,8 @@ test('everyone who signs in sees the family, and only an adult can add to it', f
         ->where('auth.personId', $sam->id)
         ->where('auth.canAddPeople', $canAddPeople)
         ->where('details', [
-            ['id' => $sam->id, 'name' => 'Sam', 'colour' => 'sky', 'role' => $role->value, 'email' => 'sam@example.com', 'birthday' => '1984-05-14'],
-            ['id' => $theo->id, 'name' => 'Theo', 'colour' => 'orange', 'role' => 'child', 'email' => null, 'birthday' => null],
+            ['id' => $sam->id, 'name' => 'Sam', 'colour' => 'sky', 'role' => $role->value, 'email' => 'sam@example.com', 'birthday' => '1984-05-14', 'invite' => null],
+            ['id' => $theo->id, 'name' => 'Theo', 'colour' => 'orange', 'role' => 'child', 'email' => null, 'birthday' => null, 'invite' => null],
         ]));
 })->with([
     'an adult' => [Role::Adult, true],
@@ -29,7 +29,7 @@ test('other pages know everyone\'s name and colour, but not their email address 
     $sam = Person::factory()->for(User::factory())->create(['name' => 'Sam', 'colour' => PersonColour::Sky]);
 
     $this->actingAs($sam->user)->get(route('today'))->assertInertia(fn (Assert $page) => $page
-        ->where('people', [['id' => $sam->id, 'name' => 'Sam', 'colour' => 'sky']]));
+        ->where('people', [['id' => $sam->id, 'name' => 'Sam', 'colour' => 'sky', 'isInvited' => false]]));
 });
 
 test('a visitor is not told who is in the family', function () {

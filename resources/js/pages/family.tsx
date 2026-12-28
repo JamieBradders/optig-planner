@@ -2,6 +2,7 @@ import { Head, usePage } from '@inertiajs/react';
 import { BookOpen, LogOut, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { AddPersonDialog } from '@/components/add-person-dialog';
+import { InviteMenu } from '@/components/invite-menu';
 import { PersonAvatar } from '@/components/person-avatar';
 import { SignOutButton } from '@/components/sign-out-button';
 import { Button } from '@/components/ui/button';
@@ -16,6 +17,12 @@ type PersonDetails = Person & {
     email: string | null;
     /** A date without a time, such as 2019-01-08. */
     birthday: string | null;
+    /** The invite they haven't accepted yet. Only adults are given its link. */
+    invite: {
+        expiresOn: string;
+        isExpired: boolean;
+        link: string | null;
+    } | null;
 };
 
 const rowClass =
@@ -23,6 +30,8 @@ const rowClass =
 const iconClass = 'size-5 text-muted-foreground';
 
 export default function Family({ details }: { details: PersonDetails[] }) {
+    const hasMenus = details.some(({ invite }) => invite?.link);
+
     return (
         <>
             <Head title="Family" />
@@ -37,12 +46,21 @@ export default function Family({ details }: { details: PersonDetails[] }) {
                             <PersonAvatar
                                 initials={initialsOf(person, details)}
                                 colour={person.colour}
+                                isInvited={person.invite !== null}
                                 className="size-12 text-[17px]"
                             />
                             <NameAndEmail person={person} />
                             <span className="text-sm text-text-soft">
                                 {ROLES[person.role].name}
                             </span>
+                            {person.invite?.link && (
+                                <span className="-mr-3 -ml-2">
+                                    <InviteMenu
+                                        person={person}
+                                        link={person.invite.link}
+                                    />
+                                </span>
+                            )}
                         </li>
                     ))}
                 </ul>
@@ -80,6 +98,11 @@ export default function Family({ details }: { details: PersonDetails[] }) {
                                 <Heading className="w-[48%]">Name</Heading>
                                 <Heading className="w-[21%]">Role</Heading>
                                 <Heading>Birthday</Heading>
+                                {hasMenus && (
+                                    <Heading className="w-8">
+                                        <span className="sr-only">Actions</span>
+                                    </Heading>
+                                )}
                             </tr>
                         </thead>
                         <tbody>
@@ -96,6 +119,9 @@ export default function Family({ details }: { details: PersonDetails[] }) {
                                                     details,
                                                 )}
                                                 colour={person.colour}
+                                                isInvited={
+                                                    person.invite !== null
+                                                }
                                                 className="size-9 text-sm leading-none"
                                             />
                                             <NameAndEmail person={person} />
@@ -106,9 +132,21 @@ export default function Family({ details }: { details: PersonDetails[] }) {
                                     </td>
                                     <td className="border-b py-3 pr-2">
                                         {person.birthday && (
-                                            <Birthday date={person.birthday} />
+                                            <DayAndMonth
+                                                date={person.birthday}
+                                            />
                                         )}
                                     </td>
+                                    {hasMenus && (
+                                        <td className="border-b">
+                                            {person.invite?.link && (
+                                                <InviteMenu
+                                                    person={person}
+                                                    link={person.invite.link}
+                                                />
+                                            )}
+                                        </td>
+                                    )}
                                 </tr>
                             ))}
                         </tbody>
@@ -147,13 +185,22 @@ function NameAndEmail({ person }: { person: PersonDetails }) {
                 )}
             </span>
             <span className="block text-[13px] text-muted-foreground">
-                {person.email ?? 'No sign-in'}
+                {person.invite ? (
+                    <>
+                        {person.invite.isExpired
+                            ? 'Invite expired '
+                            : 'Invited, expires '}
+                        <DayAndMonth date={person.invite.expiresOn} />
+                    </>
+                ) : (
+                    (person.email ?? 'No sign-in')
+                )}
             </span>
         </span>
     );
 }
 
-function Birthday({ date }: { date: string }) {
+function DayAndMonth({ date }: { date: string }) {
     const language = useLanguage();
 
     // The date is the same everywhere, so it's read and written in UTC.

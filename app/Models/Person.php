@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -24,6 +25,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read User|null $user
+ * @property-read Invite|null $invite
  */
 #[Fillable(['name', 'role', 'colour', 'birthday'])]
 class Person extends Model
@@ -39,6 +41,16 @@ class Person extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * The invite they haven't used yet, which may have expired.
+     *
+     * @return HasOne<Invite, $this>
+     */
+    public function invite(): HasOne
+    {
+        return $this->hasOne(Invite::class)->unused();
     }
 
     /**

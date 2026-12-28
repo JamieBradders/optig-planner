@@ -46,7 +46,12 @@ class HandleInertiaRequests extends Middleware
                 'personId' => $user?->person?->id,
                 'canAddPeople' => $user?->can('create', Person::class) ?? false,
             ],
-            'people' => fn (): array => $user === null ? [] : Person::query()->orderBy('id')->get(['id', 'name', 'colour'])->toArray(),
+            'people' => fn (): array => $user === null ? [] : Person::query()->with('invite')->orderBy('id')->get()->map(fn (Person $person): array => [
+                'id' => $person->id,
+                'name' => $person->name,
+                'colour' => $person->colour,
+                'isInvited' => $person->invite !== null,
+            ])->all(),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

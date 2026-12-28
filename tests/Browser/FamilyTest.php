@@ -28,6 +28,7 @@ test('an adult adds a child, who gets the next free colour', function (string $v
         ->assertNoAccessibilityIssues()
         ->click('main > header button:has-text("Add person")')
         ->assertSee('Add a person')
+        ->click('input[name="role"][value="child"]')
         ->assertScript("document.querySelector('input[name=\"colour\"]:checked').value", 'indigo')
         ->assertScript("Array.from(document.querySelectorAll('input[name=\"colour\"]:disabled')).map((input) => input.getAttribute('aria-label')).join()", 'Sky, used by Sam,Purple, used by Nora,Pink, used by Priya,Orange, used by Theo')
         ->assertScript("document.querySelectorAll('input[name=\"colour\"]').length", 16);
@@ -62,6 +63,7 @@ test('a colour that is taken while the form is open is explained, and another is
 
     $page = visitOnDesktop('/family')
         ->click('main > header button:has-text("Add person")')
+        ->click('input[name="role"][value="child"]')
         ->fill('#person-name', 'Tilly');
 
     Person::factory()->create(['name' => 'Alex', 'colour' => PersonColour::Indigo]);
@@ -82,6 +84,7 @@ test('a birthday that is only half typed is not lost without a word', function (
 
     visitOnDesktop('/family')
         ->click('main > header button:has-text("Add person")')
+        ->click('input[name="role"][value="child"]')
         ->fill('#person-name', 'Tilly')
         ->keys('#person-birthday', ['1', '2'])
         ->click('[role="dialog"] button[type="submit"]')
@@ -114,6 +117,7 @@ test('the sidebar lists the family, and adds to it from any page', function () {
     visitOnDesktop('/today')
         ->assertScript(shownInitials('nav[aria-label="Main"]'), 'S,P,N,T')
         ->click('button[aria-label="Add a family member"]')
+        ->click('input[name="role"][value="child"]')
         ->fill('#person-name', 'Ada')
         ->click('[role="dialog"] button[type="submit"]')
         ->assertNotPresent('[role="dialog"]')

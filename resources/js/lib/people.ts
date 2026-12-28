@@ -53,6 +53,8 @@ export type Person = {
     id: number;
     name: string;
     colour: PersonColour | 'removed';
+    /** Whether they haven't accepted their invite yet. */
+    isInvited?: boolean;
 };
 
 /**

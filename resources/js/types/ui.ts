@@ -14,6 +14,8 @@ export type AppLayoutProps = {
 export type FlashToast = {
     type: 'success' | 'info' | 'warning' | 'error';
     message: string;
+    /** The link in an invite that was just made or renewed, to offer for copying. */
+    inviteLink?: string;
 };
 
 export type AuthLayoutProps = {

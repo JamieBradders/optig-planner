@@ -1,5 +1,9 @@
 <?php
 
+use App\Enums\PersonColour;
+use App\Enums\Role;
+use App\Models\Person;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Vite;
 use Tests\TestCase;
@@ -47,6 +51,15 @@ expect()->extend('toBeOne', function () {
 | global functions to help you to reduce the number of lines of code in your test files.
 |
 */
+
+/** Sign in as someone in the family. */
+function signInAs(Role $role, PersonColour $colour = PersonColour::Sky): Person
+{
+    $person = Person::factory()->for(User::factory())->create(['name' => 'Sam', 'role' => $role, 'colour' => $colour]);
+    test()->actingAs($person->user);
+
+    return $person;
+}
 
 /** Open a page on a phone with a touch screen, 390px wide. */
 function visitOnPhone(string $url): mixed

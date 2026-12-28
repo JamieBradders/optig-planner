@@ -25,4 +25,16 @@ class PersonFactory extends Factory
             'colour' => fake()->unique()->randomElement(PersonColour::cases()),
         ];
     }
+
+    /**
+     * Give them a colour that nobody saved so far has.
+     */
+    public function inFreeColour(): static
+    {
+        return $this->state(function (array $attributes): array {
+            $taken = Person::query()->whereNotNull('colour')->pluck('colour');
+
+            return ['colour' => collect(PersonColour::cases())->first(fn (PersonColour $colour): bool => ! $taken->contains($colour))];
+        });
+    }
 }

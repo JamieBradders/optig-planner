@@ -6,11 +6,12 @@ import { ColourPicker } from '@/components/colour-picker';
 import { Field } from '@/components/field';
 import { FormDialog } from '@/components/form-dialog';
 import { Input } from '@/components/ui/input';
-import type { PersonColour } from '@/lib/people';
+import type { PersonColour, Role } from '@/lib/people';
 import { PERSON_COLOURS, ROLES } from '@/lib/people';
 import { store } from '@/routes/people';
 
-const EMPTY = { name: '', birthday: '' };
+const EMPTY = { name: '', email: '', birthday: '' };
+const ROLE_CHOICES: Role[] = ['adult', 'teenager', 'child'];
 
 /**
  * The form that adds someone to the family. It gives `children` what opens it, and shows nothing to people who can't add anyone.
@@ -23,6 +24,7 @@ export function AddPersonDialog({
     const { auth, people } = usePage().props;
     const [isOpen, setIsOpen] = useState(false);
     const [chosen, setChosen] = useState<PersonColour | null>(null);
+    const [role, setRole] = useState<Role>('adult');
     const form = useForm(EMPTY);
     const birthdayRef = useRef<HTMLInputElement>(null);
 
@@ -43,6 +45,7 @@ export function AddPersonDialog({
         form.setData(EMPTY);
         form.clearErrors();
         setChosen(null);
+        setRole('adult');
         setIsOpen(true);
     };
 
@@ -54,7 +57,7 @@ export function AddPersonDialog({
             return;
         }
 
-        form.transform((data) => ({ ...data, role: 'child', colour }));
+        form.transform((data) => ({ ...data, role, colour }));
         form.submit(store(), {
             preserveScroll: true,
             preserveState: true,
@@ -74,7 +77,7 @@ export function AddPersonDialog({
                 open={isOpen}
                 onOpenChange={setIsOpen}
                 title="Add a person"
-                action="Add person"
+                action={role === 'child' ? 'Add person' : 'Create invite'}
                 onSubmit={submit}
                 processing={form.processing}
             >
@@ -92,28 +95,50 @@ export function AddPersonDialog({
                     )}
                 </Field>
 
-                {/* Adults and teenagers need an invite, so they can't be added yet. */}
                 <fieldset>
                     <legend className="mb-1.5 font-medium">
                         What can they do?
                     </legend>
-                    <ChoiceTile
-                        type="radio"
-                        name="role"
-                        value="child"
-                        defaultChecked
-                        className="px-3 py-2"
-                    >
-                        <span>
-                            <span className="block font-medium">
-                                {ROLES.child.name}
-                            </span>
-                            <span className="block text-[13px] text-text-soft">
-                                {ROLES.child.description}
-                            </span>
-                        </span>
-                    </ChoiceTile>
+                    <div className="grid gap-2">
+                        {ROLE_CHOICES.map((choice) => (
+                            <ChoiceTile
+                                key={choice}
+                                type="radio"
+                                name="role"
+                                value={choice}
+                                checked={role === choice}
+                                onChange={() => setRole(choice)}
+                                className="px-3 py-2"
+                            >
+                                <span>
+                                    <span className="block font-medium">
+                                        {ROLES[choice].name}
+                                    </span>
+                                    <span className="block text-[13px] text-text-soft">
+                                        {ROLES[choice].description}
+                                    </span>
+                                </span>
+                            </ChoiceTile>
+                        ))}
+                    </div>
                 </fieldset>
+
+                {role !== 'child' && (
+                    <Field label="Email" id="person-email" error={errors.email}>
+                        {(control) => (
+                            <Input
+                                {...control}
+                                type="email"
+                                autoComplete="off"
+                                required
+                                value={form.data.email}
+                                onChange={(event) =>
+                                    form.setData('email', event.target.value)
+                                }
+                            />
+                        )}
+                    </Field>
+                )}
 
                 <ColourPicker
                     people={people}

@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\FamilyController;
+use App\Http\Controllers\InviteController;
 use App\Http\Controllers\PersonController;
+use App\Http\Controllers\PersonInviteController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\SetupFamilyController;
 use App\Http\Middleware\EnsureSetupIsOpen;
@@ -19,6 +21,10 @@ Route::middleware(EnsureSetupIsOpen::class)->group(function () {
     Route::post('setup', [SetupController::class, 'store'])->name('setup.store');
 });
 
+// An invite is the only way to get an account after setup.
+Route::get('invite/{token}', [InviteController::class, 'show'])->name('invite');
+Route::post('invite/{token}', [InviteController::class, 'accept'])->name('invite.accept');
+
 Route::middleware('auth')->can('update', Family::class)->group(function () {
     Route::get('setup/family', [SetupFamilyController::class, 'edit'])->name('setup.family');
     Route::put('setup/family', [SetupFamilyController::class, 'update'])->name('setup.family.update');
@@ -31,6 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::inertia('lists', 'lists')->name('lists');
     Route::get('family', FamilyController::class)->name('family');
     Route::post('family/people', [PersonController::class, 'store'])->can('create', Person::class)->name('people.store');
+    Route::post('family/people/{person}/invite', [PersonInviteController::class, 'renew'])->can('invite', 'person')->name('people.invite.renew');
 });
 
 // Every shared control on one page, for comparing with the design while developing.
