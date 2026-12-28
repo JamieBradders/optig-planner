@@ -4,6 +4,7 @@ use App\Enums\PersonColour;
 use App\Enums\Role;
 use App\Models\Person;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 
@@ -93,4 +94,9 @@ test('a real server asks for no more than 8 characters', function () {
         ->assertSessionHasNoErrors();
 
     $this->assertAuthenticated();
+});
+
+test('the first person stays signed in after setup', function () {
+    $this->post(route('setup.store'), claimDetails())
+        ->assertCookie(Auth::guard('web')->getRecallerName());
 });

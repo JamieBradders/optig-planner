@@ -23,14 +23,14 @@ class SetupController extends Controller
     }
 
     /**
-     * Create the first account and sign its owner in.
+     * Create the first account, and keep its owner signed in.
      */
     public function store(ClaimInstallationRequest $request, ClaimInstallation $claimInstallation): RedirectResponse
     {
         /** @var array{name: string, email: string, password: string} $details */
         $details = $request->validated();
 
-        Auth::login($claimInstallation->claim($details));
+        Auth::login($claimInstallation->claim($details), remember: true);
 
         return to_route('setup.family');
     }

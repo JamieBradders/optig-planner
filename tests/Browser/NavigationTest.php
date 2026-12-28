@@ -102,9 +102,9 @@ test('the documentation opens in a new tab from the sidebar', function () {
 
 test('the user in the sidebar opens a menu', function () {
     visitOnDesktop('/today')
-        ->assertDontSee('Log out')
+        ->assertDontSee('Sign out')
         ->click('@sidebar-menu-button')
-        ->assertSee('Log out')
+        ->assertSee('Sign out')
         ->assertNoJavaScriptErrors();
 });
 

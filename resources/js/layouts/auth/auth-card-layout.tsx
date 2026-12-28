@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import AppLogo from '@/components/app-logo';
 
 /**
- * The page around setup: plain white with the logo at the left on a phone, and a white card below a centred logo on a desktop.
+ * The page around setup and sign-in: plain white with the logo at the left on a phone, and a white card below a centred logo on a desktop.
  */
 export default function AuthCardLayout({ children }: { children: ReactNode }) {
     return (

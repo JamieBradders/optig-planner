@@ -115,7 +115,8 @@ return [
     */
 
     'limiters' => [
-        'login' => 'login',
+        // Without a limiter here, Fortify counts only failed sign-ins and explains the wait on the form.
+        'login' => null,
         'two-factor' => 'two-factor',
         'passkeys' => 'passkeys',
     ],

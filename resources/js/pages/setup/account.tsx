@@ -5,7 +5,7 @@ import { SetupHeading } from '@/components/setup-heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { setupFieldSize } from '@/lib/setup';
+import { authCardFieldSize } from '@/lib/auth-card';
 import { store } from '@/routes/setup';
 
 export default function Account({ passwordRules }: { passwordRules: string }) {
@@ -34,7 +34,7 @@ export default function Account({ passwordRules }: { passwordRules: string }) {
                                     name="name"
                                     autoComplete="given-name"
                                     required
-                                    className={setupFieldSize}
+                                    className={authCardFieldSize}
                                 />
                             )}
                         </Field>
@@ -47,7 +47,7 @@ export default function Account({ passwordRules }: { passwordRules: string }) {
                                     name="email"
                                     autoComplete="username"
                                     required
-                                    className={setupFieldSize}
+                                    className={authCardFieldSize}
                                 />
                             )}
                         </Field>
@@ -65,7 +65,7 @@ export default function Account({ passwordRules }: { passwordRules: string }) {
                                     autoComplete="new-password"
                                     passwordrules={passwordRules}
                                     required
-                                    className={`${setupFieldSize} md:pr-18`}
+                                    className={`${authCardFieldSize} md:pr-18`}
                                 />
                             )}
                         </Field>

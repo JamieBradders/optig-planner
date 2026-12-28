@@ -8,7 +8,7 @@ import { TimeZoneSelect } from '@/components/time-zone-select';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { setupFieldSize } from '@/lib/setup';
+import { authCardFieldSize } from '@/lib/auth-card';
 import { useBrowserTimeZone } from '@/lib/time-zones';
 import { update } from '@/routes/setup/family';
 
@@ -50,7 +50,7 @@ export default function Family({ timeZones }: { timeZones: string[] }) {
                                     name="name"
                                     autoComplete="off"
                                     required
-                                    className={setupFieldSize}
+                                    className={authCardFieldSize}
                                 />
                             )}
                         </Field>
@@ -74,7 +74,7 @@ export default function Family({ timeZones }: { timeZones: string[] }) {
                                     onChange={(event) =>
                                         setChosen(event.target.value)
                                     }
-                                    className={setupFieldSize}
+                                    className={authCardFieldSize}
                                 />
                             )}
                         </Field>
