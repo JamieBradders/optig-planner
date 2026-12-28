@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\SetupController;
+use App\Http\Controllers\SetupFamilyController;
 use App\Http\Middleware\EnsureSetupIsOpen;
+use App\Models\Family;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -12,6 +14,11 @@ Route::redirect('/', '/today')->name('home');
 Route::middleware(EnsureSetupIsOpen::class)->group(function () {
     Route::get('setup', [SetupController::class, 'create'])->name('setup');
     Route::post('setup', [SetupController::class, 'store'])->name('setup.store');
+});
+
+Route::middleware('auth')->can('update', Family::class)->group(function () {
+    Route::get('setup/family', [SetupFamilyController::class, 'edit'])->name('setup.family');
+    Route::put('setup/family', [SetupFamilyController::class, 'update'])->name('setup.family.update');
 });
 
 Route::middleware('auth')->group(function () {

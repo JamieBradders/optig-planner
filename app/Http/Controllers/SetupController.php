@@ -32,6 +32,6 @@ class SetupController extends Controller
 
         Auth::login($claimInstallation->claim($details));
 
-        return to_route('today');
+        return to_route('setup.family');
     }
 }

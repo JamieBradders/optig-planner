@@ -57,7 +57,7 @@ test('when two people submit at the same moment, one gets the account and the ot
         return json_decode($result->output(), true) ?? $this->fail($result->output().$result->errorOutput());
     });
 
-    [$winners, $others] = $results->partition(fn (array $result) => $result['path'] === '/today');
+    [$winners, $others] = $results->partition(fn (array $result) => $result['path'] === '/setup/family');
 
     expect($winners)->toHaveCount(1)
         ->and($others)->toHaveCount(1)

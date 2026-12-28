@@ -50,7 +50,7 @@ test('the health check answers before setup', function () {
 test('the first person creates the family, an adult and their account, and is signed in', function () {
     $this->post('/setup', claimDetails(['name' => 'Sam', 'email' => 'Sam@Example.com']))
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('today'));
+        ->assertRedirect(route('setup.family'));
 
     $account = User::sole();
     $person = Person::sole();

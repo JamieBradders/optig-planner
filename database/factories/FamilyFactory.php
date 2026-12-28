@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\FirstDayOfWeek;
 use App\Models\Family;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -19,6 +20,21 @@ class FamilyFactory extends Factory
     {
         return [
             'id' => Family::ONLY_ID,
+            'name' => 'The Taylor family',
+            'timezone' => 'Europe/London',
+            'first_day_of_week' => FirstDayOfWeek::Monday,
         ];
+    }
+
+    /**
+     * Indicate that setup was left after its first step.
+     */
+    public function unnamed(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => null,
+            'timezone' => null,
+            'first_day_of_week' => null,
+        ]);
     }
 }
