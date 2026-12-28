@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useBrowserValue } from '@/hooks/use-browser-value';
 
 /** Cities that some browsers still give their older name. */
 const RENAMED: Record<string, string> = {
@@ -31,14 +31,12 @@ function browserTimeZone(): string {
     return RENAMED[timeZone] ?? timeZone;
 }
 
-const neverChanges = () => () => {};
-
 /**
  * The time zone this device is set to. A page drawn by the server starts with UTC and changes as soon as the browser takes over, so
  * that the server's own time zone is never mistaken for the family's.
  */
 export function useBrowserTimeZone(): string {
-    return useSyncExternalStore(neverChanges, browserTimeZone, () => 'UTC');
+    return useBrowserValue(browserTimeZone, 'UTC');
 }
 
 /** Time zones by part of the world, each with its city in order, such as "New York" for America/New_York. */

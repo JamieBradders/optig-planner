@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PersonColour;
 use App\Enums\Role;
+use Carbon\CarbonImmutable;
 use Database\Factories\PersonFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,11 +20,12 @@ use Illuminate\Support\Carbon;
  * @property string $name
  * @property Role $role
  * @property PersonColour|null $colour
+ * @property CarbonImmutable|null $birthday
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read User|null $user
  */
-#[Fillable(['name', 'role', 'colour'])]
+#[Fillable(['name', 'role', 'colour', 'birthday'])]
 class Person extends Model
 {
     /** @use HasFactory<PersonFactory> */
@@ -49,6 +51,7 @@ class Person extends Model
         return [
             'role' => Role::class,
             'colour' => PersonColour::class,
+            'birthday' => 'immutable_date',
         ];
     }
 }

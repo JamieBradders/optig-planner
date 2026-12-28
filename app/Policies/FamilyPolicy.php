@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Enums\Role;
 use App\Models\User;
 
 class FamilyPolicy
@@ -12,6 +11,6 @@ class FamilyPolicy
      */
     public function update(User $user): bool
     {
-        return $user->person?->role === Role::Adult;
+        return $user->isAdult();
     }
 }

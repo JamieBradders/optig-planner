@@ -6,6 +6,8 @@ export type AppLayoutProps = {
     title?: string;
     /** The column a large title lines up with on a desktop. Leave out for a small title beside the sidebar's button. */
     titleWidth?: 'list' | 'family';
+    /** A button at the end of the title's row. */
+    action?: ReactNode;
     breadcrumbs?: BreadcrumbItem[];
 };
 

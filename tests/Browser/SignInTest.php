@@ -36,7 +36,7 @@ test('someone signs in, goes on to the page they opened, and signs out', functio
 
     $this->assertGuest();
 })->with([
-    'a phone' => ['visitOnPhone', ['main > div > button:has-text("Sign out")']],
+    'a phone' => ['visitOnPhone', ['main > div button:has-text("Sign out")']],
     'a desktop' => ['visitOnDesktop', ['@sidebar-menu-button', '@logout-button']],
 ]);
 
@@ -72,7 +72,7 @@ test('someone stays signed in until they sign out', function () {
 
     $page->navigate('/family')
         ->assertPathIs('/family')
-        ->click('main > div > button:has-text("Sign out")')
+        ->click('main > div button:has-text("Sign out")')
         ->assertPathIs('/login')
         ->navigate('/family')
         ->assertPathIs('/login')

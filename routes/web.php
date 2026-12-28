@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\FamilyController;
+use App\Http\Controllers\PersonController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\SetupFamilyController;
 use App\Http\Middleware\EnsureSetupIsOpen;
 use App\Models\Family;
+use App\Models\Person;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -26,7 +29,8 @@ Route::middleware('auth')->group(function () {
     Route::inertia('calendar', 'calendar')->name('calendar');
     Route::inertia('chores', 'chores')->name('chores');
     Route::inertia('lists', 'lists')->name('lists');
-    Route::inertia('family', 'family')->name('family');
+    Route::get('family', FamilyController::class)->name('family');
+    Route::post('family/people', [PersonController::class, 'store'])->can('create', Person::class)->name('people.store');
 });
 
 // Every shared control on one page, for comparing with the design while developing.

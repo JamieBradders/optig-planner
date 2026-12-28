@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Role;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -42,6 +43,14 @@ class User extends Authenticatable implements PasskeyUser
     public function person(): HasOne
     {
         return $this->hasOne(Person::class);
+    }
+
+    /**
+     * Whether they are an adult, who can change people and settings.
+     */
+    public function isAdult(): bool
+    {
+        return $this->person?->role === Role::Adult;
     }
 
     /**

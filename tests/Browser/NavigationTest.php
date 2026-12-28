@@ -6,7 +6,7 @@ const PAGES = ['Today', 'Calendar', 'Chores', 'Lists', 'Family'];
 const NAV = 'nav[aria-label="Main"]';
 // Both sizes' navigation is on the page, and only one of them is shown.
 const VISIBLE_NAV = NAV.':visible';
-const TITLE = 'main > header > h1';
+const TITLE = 'main > header h1';
 const DOCUMENTATION = 'a[href="https://github.com/JamieBradders/optigo-planner#readme"]';
 
 beforeEach(fn () => $this->actingAs(User::factory()->create(['name' => 'Sam'])));

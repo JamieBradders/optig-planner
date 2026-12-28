@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Person;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,12 +36,17 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user?->withoutRelations(),
+                'personId' => $user?->person?->id,
+                'canAddPeople' => $user?->can('create', Person::class) ?? false,
             ],
+            'people' => fn (): array => $user === null ? [] : Person::query()->orderBy('id')->get(['id', 'name', 'colour'])->toArray(),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

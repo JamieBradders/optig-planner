@@ -11,6 +11,9 @@ export type User = {
 
 export type Auth = {
     user: User;
+    /** Who they are in the family. */
+    personId: number | null;
+    canAddPeople: boolean;
 };
 
 export type Passkey = {

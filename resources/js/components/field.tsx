@@ -43,7 +43,7 @@ export function Field({
             <Label htmlFor={controlId}>
                 {label}
                 {hint && (
-                    <span className="font-normal text-muted-foreground">
+                    <span className="ml-1 font-normal text-muted-foreground">
                         {hint}
                     </span>
                 )}
