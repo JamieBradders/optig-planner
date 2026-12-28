@@ -7,11 +7,10 @@ import { Field } from '@/components/field';
 import { FormDialog } from '@/components/form-dialog';
 import { Input } from '@/components/ui/input';
 import type { PersonColour, Role } from '@/lib/people';
-import { PERSON_COLOURS, ROLES } from '@/lib/people';
+import { PERSON_COLOURS, ROLE_CHOICES, ROLES } from '@/lib/people';
 import { store } from '@/routes/people';
 
 const EMPTY = { name: '', email: '', birthday: '' };
-const ROLE_CHOICES: Role[] = ['adult', 'teenager', 'child'];
 
 /**
  * The form that adds someone to the family. It gives `children` what opens it, and shows nothing to people who can't add anyone.

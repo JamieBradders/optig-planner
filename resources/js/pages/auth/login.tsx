@@ -1,12 +1,12 @@
-import { Form, Head, Link } from '@inertiajs/react';
+import { Form, Head } from '@inertiajs/react';
 import InputError from '@/components/input-error';
-import { AuthCardTitle } from '@/components/auth-card-title';
+import { AuthHeading } from '@/components/auth-heading';
 import { Field } from '@/components/field';
 import PasswordInput from '@/components/password-input';
+import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { authCardFieldSize } from '@/lib/auth-card';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 
@@ -20,7 +20,7 @@ export default function Login({ status }: { status?: string }) {
                 noValidate
                 disableWhileProcessing
                 resetOnError={['password']}
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-6"
             >
                 {({ processing, errors }) => {
                     // One message for both fields, so it never says which was wrong.
@@ -31,13 +31,19 @@ export default function Login({ status }: { status?: string }) {
 
                     return (
                         <>
-                            <AuthCardTitle>Sign in</AuthCardTitle>
+                            <AuthHeading title="Sign in">
+                                New here? Ask an adult in your family for an
+                                invite.
+                            </AuthHeading>
 
                             {/* Everyone stays signed in until they sign out. */}
                             <input type="hidden" name="remember" value="1" />
 
                             {status && (
-                                <p role="status" className="text-text-soft">
+                                <p
+                                    role="status"
+                                    className="text-center text-sm text-text-soft"
+                                >
                                     {status}
                                 </p>
                             )}
@@ -51,7 +57,6 @@ export default function Login({ status }: { status?: string }) {
                                         autoComplete="username"
                                         required
                                         aria-describedby={describedBy}
-                                        className={authCardFieldSize}
                                     />
                                 )}
                             </Field>
@@ -64,7 +69,6 @@ export default function Login({ status }: { status?: string }) {
                                         autoComplete="current-password"
                                         required
                                         aria-describedby={describedBy}
-                                        className={`${authCardFieldSize} md:pr-18`}
                                     />
                                 )}
                             </Field>
@@ -75,24 +79,15 @@ export default function Login({ status }: { status?: string }) {
                                 message={error}
                             />
 
-                            <Button type="submit" size="lg">
+                            <Button type="submit">
                                 {processing && <Spinner />}
                                 Sign in
                             </Button>
 
-                            <Button
-                                asChild
-                                variant="ghost"
-                                className="self-center"
-                            >
-                                <Link href={request()}>
+                            <p className="text-center text-sm">
+                                <TextLink href={request()}>
                                     Forgot your password?
-                                </Link>
-                            </Button>
-
-                            <p className="border-t pt-4 text-center text-[13px] text-muted-foreground">
-                                New here? Ask an adult in your family for an
-                                invite.
+                                </TextLink>
                             </p>
                         </>
                     );

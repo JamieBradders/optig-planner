@@ -2,6 +2,8 @@
 
 namespace App\Enums;
 
+use Illuminate\Support\Arr;
+
 /**
  * The colours a person can have, in the order they are offered. The names match PERSON_COLOURS in resources/js/lib/people.ts.
  */
@@ -23,4 +25,14 @@ enum PersonColour: string
     case OrangeDeep = 'orange-deep';
     case YellowDeep = 'yellow-deep';
     case BrownDeep = 'brown-deep';
+
+    /**
+     * The first colour nobody has, if there is one.
+     *
+     * @param  array<int, string>  $taken
+     */
+    public static function firstFree(array $taken): ?self
+    {
+        return Arr::first(self::cases(), fn (self $colour): bool => ! in_array($colour->value, $taken, true));
+    }
 }

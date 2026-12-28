@@ -54,6 +54,16 @@ class Person extends Model
     }
 
     /**
+     * The colours that people in the family have.
+     *
+     * @return list<string>
+     */
+    public static function takenColours(): array
+    {
+        return array_values(self::query()->whereNotNull('colour')->toBase()->pluck('colour')->all());
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

@@ -2,7 +2,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import AppLayout from '@/layouts/app-layout';
-import AuthCardLayout from '@/layouts/auth/auth-card-layout';
+import AuthPageLayout from '@/layouts/auth/auth-page-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 
@@ -17,7 +17,7 @@ void createInertiaApp({
             case name === 'auth/login':
             case name.startsWith('invite/'):
             case name.startsWith('setup/'):
-                return AuthCardLayout;
+                return AuthPageLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):

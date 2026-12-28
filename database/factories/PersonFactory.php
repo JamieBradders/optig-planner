@@ -31,10 +31,6 @@ class PersonFactory extends Factory
      */
     public function inFreeColour(): static
     {
-        return $this->state(function (array $attributes): array {
-            $taken = Person::query()->whereNotNull('colour')->pluck('colour');
-
-            return ['colour' => collect(PersonColour::cases())->first(fn (PersonColour $colour): bool => ! $taken->contains($colour))];
-        });
+        return $this->state(fn (array $attributes): array => ['colour' => PersonColour::firstFree(Person::takenColours())]);
     }
 }

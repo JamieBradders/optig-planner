@@ -37,4 +37,12 @@ class FamilyFactory extends Factory
             'first_day_of_week' => null,
         ]);
     }
+
+    /**
+     * Indicate that setup has reached its third step.
+     */
+    public function addingPeople(): static
+    {
+        return $this->state(fn (array $attributes) => ['people_to_add' => []]);
+    }
 }

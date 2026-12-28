@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Invite;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
@@ -9,7 +10,7 @@ test('someone signs in, goes on to the page they opened, and signs out', functio
 
     $page = $visit('/family')
         ->assertPathIs('/login')
-        ->assertSeeIn('form > h1', 'Sign in')
+        ->assertSeeIn('main > * h1', 'Sign in')
         ->assertSee('New here? Ask an adult in your family for an invite.')
         ->assertDontSee('Sign up')
         ->assertNoAccessibilityIssues();
@@ -78,3 +79,37 @@ test('someone stays signed in until they sign out', function () {
         ->assertPathIs('/login')
         ->assertNoJavaScriptErrors();
 });
+
+/**
+ * What a page before signing in looks like: its title, the column it is in, and whether that is a card.
+ *
+ * @return array<string, mixed>
+ */
+function lookOf(mixed $page): array
+{
+    return [
+        'title' => [$page->script(styleOf('h1', 'fontSize')), $page->script(styleOf('h1', 'fontWeight')), $page->script(styleOf('h1', 'textAlign'))],
+        'column' => $page->script("(({ left, right, width }) => ({ width, isCentred: Math.abs(left - (innerWidth - right)) < 1 }))(document.querySelector('main').getBoundingClientRect())"),
+        'card' => $page->script(styleOf('main', 'boxShadow')),
+    ];
+}
+
+test('every page before signing in has the same centred look', function (string $visit) {
+    // Every address leads to setup until there is an account.
+    $setup = lookOf($visit('/setup')->assertSee('Set up Planner'));
+    User::factory()->create();
+
+    $looks = [
+        $setup,
+        lookOf($visit('/forgot-password')->assertSee('Forgot password')),
+        lookOf($visit('/login')->assertSee('Forgot your password?')),
+        lookOf($visit(Invite::factory()->create()->url())->assertSee('Choose a password')),
+        lookOf($visit(route('invite', 'made-up'))->assertSee('This invite doesn’t work any more')),
+    ];
+
+    expect(array_values(array_unique($looks, SORT_REGULAR)))->toEqual([[
+        'title' => ['20px', '500', 'center'],
+        'column' => ['width' => $visit === 'visitOnPhone' ? 342 : 384, 'isCentred' => true],
+        'card' => 'none',
+    ]]);
+})->with(['a phone' => 'visitOnPhone', 'a desktop' => 'visitOnDesktop']);

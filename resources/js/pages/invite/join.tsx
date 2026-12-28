@@ -1,12 +1,11 @@
 import { Form, Head } from '@inertiajs/react';
-import { AuthCardTitle } from '@/components/auth-card-title';
+import { AuthHeading } from '@/components/auth-heading';
 import { Field } from '@/components/field';
 import PasswordInput from '@/components/password-input';
 import { PersonAvatar } from '@/components/person-avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { authCardFieldSize } from '@/lib/auth-card';
 import type { Person, Role } from '@/lib/people';
 import { initialsOf } from '@/lib/people';
 import { accept } from '@/routes/invite';
@@ -45,11 +44,11 @@ export default function Join({
                 {...accept.form(token)}
                 noValidate
                 disableWhileProcessing
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-6"
             >
                 {({ processing, errors }) => (
                     <>
-                        <div className="flex">
+                        <div className="-mb-2 flex justify-center">
                             <PersonAvatar
                                 initials={initialsOf(sender, [sender, person])}
                                 colour={sender.colour}
@@ -58,17 +57,14 @@ export default function Join({
                             <PersonAvatar
                                 initials={initialsOf(person, [sender, person])}
                                 colour={person.colour}
-                                className={`${avatarClass} -ml-2.5 ring-3 ring-card`}
+                                className={`${avatarClass} -ml-2.5 ring-3 ring-background`}
                             />
                         </div>
 
-                        <div className="leading-normal wrap-anywhere">
-                            <AuthCardTitle>{title}</AuthCardTitle>
-                            <p className="mt-1.5 text-text-soft">
-                                {sender.name} invited you to Planner.{' '}
-                                {ABILITIES[person.role]}
-                            </p>
-                        </div>
+                        <AuthHeading title={title}>
+                            {sender.name} invited you to Planner.{' '}
+                            {ABILITIES[person.role]}
+                        </AuthHeading>
 
                         <Field label="Your name" id="name" error={errors.name}>
                             {(control) => (
@@ -78,7 +74,6 @@ export default function Join({
                                     autoComplete="given-name"
                                     required
                                     defaultValue={person.name}
-                                    className={authCardFieldSize}
                                 />
                             )}
                         </Field>
@@ -111,12 +106,11 @@ export default function Join({
                                     autoComplete="new-password"
                                     passwordrules={passwordRules}
                                     required
-                                    className={`${authCardFieldSize} md:pr-18`}
                                 />
                             )}
                         </Field>
 
-                        <Button type="submit" size="lg">
+                        <Button type="submit">
                             {processing && <Spinner />}
                             Join
                         </Button>

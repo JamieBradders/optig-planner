@@ -5,7 +5,6 @@ import { SetupHeading } from '@/components/setup-heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
-import { authCardFieldSize } from '@/lib/auth-card';
 import { store } from '@/routes/setup';
 
 export default function Account({ passwordRules }: { passwordRules: string }) {
@@ -17,7 +16,7 @@ export default function Account({ passwordRules }: { passwordRules: string }) {
                 {...store.form()}
                 noValidate
                 disableWhileProcessing
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-6"
             >
                 {({ processing, errors }) => (
                     <>
@@ -34,7 +33,6 @@ export default function Account({ passwordRules }: { passwordRules: string }) {
                                     name="name"
                                     autoComplete="given-name"
                                     required
-                                    className={authCardFieldSize}
                                 />
                             )}
                         </Field>
@@ -47,7 +45,6 @@ export default function Account({ passwordRules }: { passwordRules: string }) {
                                     name="email"
                                     autoComplete="username"
                                     required
-                                    className={authCardFieldSize}
                                 />
                             )}
                         </Field>
@@ -65,12 +62,11 @@ export default function Account({ passwordRules }: { passwordRules: string }) {
                                     autoComplete="new-password"
                                     passwordrules={passwordRules}
                                     required
-                                    className={`${authCardFieldSize} md:pr-18`}
                                 />
                             )}
                         </Field>
 
-                        <Button type="submit" size="lg">
+                        <Button type="submit">
                             {processing && <Spinner />}
                             Continue
                         </Button>

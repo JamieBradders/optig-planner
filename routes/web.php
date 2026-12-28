@@ -6,6 +6,8 @@ use App\Http\Controllers\PersonController;
 use App\Http\Controllers\PersonInviteController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\SetupFamilyController;
+use App\Http\Controllers\SetupPeopleController;
+use App\Http\Controllers\SetupReadyController;
 use App\Http\Middleware\EnsureSetupIsOpen;
 use App\Models\Family;
 use App\Models\Person;
@@ -28,6 +30,11 @@ Route::post('invite/{token}', [InviteController::class, 'accept'])->name('invite
 Route::middleware('auth')->can('update', Family::class)->group(function () {
     Route::get('setup/family', [SetupFamilyController::class, 'edit'])->name('setup.family');
     Route::put('setup/family', [SetupFamilyController::class, 'update'])->name('setup.family.update');
+    Route::get('setup/people', [SetupPeopleController::class, 'edit'])->name('setup.people');
+    Route::post('setup/people', [SetupPeopleController::class, 'store'])->name('setup.people.add');
+    Route::delete('setup/people/{id}', [SetupPeopleController::class, 'destroy'])->name('setup.people.remove');
+    Route::post('setup/finish', [SetupPeopleController::class, 'finish'])->name('setup.finish');
+    Route::get('setup/ready', SetupReadyController::class)->name('setup.ready');
 });
 
 Route::middleware('auth')->group(function () {

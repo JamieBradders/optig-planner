@@ -25,17 +25,23 @@ class AddPersonRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
-        $most = count(PersonColour::cases());
-
-        if (Person::query()->whereNotNull('colour')->count() >= $most) {
-            throw ValidationException::withMessages([
-                'colour' => __('Your family already has :most people, which is the most Planner can hold.', ['most' => $most]),
-            ]);
+        if (PersonColour::firstFree($this->takenColours()) === null) {
+            throw ValidationException::withMessages(['colour' => AddPerson::familyFull()]);
         }
 
         if (is_string($this->input('email'))) {
             $this->merge(['email' => Str::lower($this->input('email'))]);
         }
+    }
+
+    /**
+     * The colours that can't be given to anyone else.
+     *
+     * @return list<string>
+     */
+    protected function takenColours(): array
+    {
+        return Person::takenColours();
     }
 
     /**

@@ -46,6 +46,9 @@ export const ROLES = {
 
 export type Role = keyof typeof ROLES;
 
+/** The roles in the order a form offers them. */
+export const ROLE_CHOICES: Role[] = ['adult', 'teenager', 'child'];
+
 /** Every colour an avatar, dot or bar can have. Green means the whole family, and grey someone who has been removed. */
 export type Colour = PersonColour | 'family' | 'removed';
 

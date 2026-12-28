@@ -174,7 +174,7 @@ Each **Person** has a colour, so it's clear at a glance who something is for. Ad
 ### Setup, accounts and roles
 
 - While no account exists, every address leads to setup. Step 1 creates the account and signs the adult in. If two people submit at the same moment, only one succeeds.
-- Until step 2 is saved, that adult is always returned to it. Step 3 can be skipped, and its invites are sent on Finish.
+- Until step 2 is saved, that adult is always returned to it, and then to step 3 until it is finished or skipped. Its invites are sent on Finish.
 - Invites work once and expire after 7 days. Sending one again replaces the link and restarts the 7 days. Changing the email address does the same.
 - Reset links work once, for an hour.
 - Permissions are checked on the server for every request, following the table in `DESIGN.md`. A teenager may also change an event they added.

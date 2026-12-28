@@ -82,18 +82,18 @@ test('only an adult can name the family', function (Role $role) {
     expect(Family::current()->name)->toBeNull();
 })->with(['a teenager' => Role::Teenager, 'a child' => Role::Child]);
 
-test('saving the family opens the app', function (string $day, FirstDayOfWeek $saved) {
+test('saving the family leads to adding people', function (string $day, FirstDayOfWeek $saved) {
     $this->actingAs(adultHalfwayThroughSetup())
         ->put('/setup/family', familyDetails(['first_day_of_week' => $day]))
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('today'));
+        ->assertRedirect(route('setup.people'));
 
     expect(Family::current())
         ->name->toBe('The Taylor family')
         ->timezone->toBe('Europe/London')
         ->first_day_of_week->toBe($saved);
 
-    $this->get('/today')->assertOk();
+    $this->get('/setup/people')->assertOk();
 })->with([
     'from Monday' => ['monday', FirstDayOfWeek::Monday],
     'from Saturday' => ['saturday', FirstDayOfWeek::Saturday],
@@ -135,7 +135,22 @@ test('naming the family says what to fix', function (array $details, string $fie
     'another first day' => [['first_day_of_week' => 'tuesday'], 'first_day_of_week', 'Choose the day your week starts on.'],
 ]);
 
-test('a family that has been named cannot be named again through setup', function () {
+test('going back to the family shows what was saved, and can change it', function () {
+    $this->actingAs(adultHalfwayThroughSetup());
+    $this->put('/setup/family', familyDetails(['first_day_of_week' => 'sunday']));
+
+    $this->get('/setup/family')->assertInertia(fn ($page) => $page
+        ->component('setup/family')
+        ->where('family.name', 'The Taylor family')
+        ->where('family.timezone', 'Europe/London')
+        ->where('family.first_day_of_week', 'sunday'));
+
+    $this->put('/setup/family', familyDetails(['name' => 'The Smiths']))->assertRedirect(route('setup.people'));
+
+    expect(Family::current()->name)->toBe('The Smiths');
+});
+
+test('a family cannot be named through setup once it is finished', function () {
     Family::factory()->create(['name' => 'The Taylor family']);
     $this->actingAs(Person::factory()->for(User::factory())->create()->user);
 

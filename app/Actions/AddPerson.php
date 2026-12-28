@@ -2,6 +2,7 @@
 
 namespace App\Actions;
 
+use App\Enums\PersonColour;
 use App\Enums\Role;
 use App\Models\Invite;
 use App\Models\Person;
@@ -46,6 +47,14 @@ class AddPerson
     public static function colourTaken(): string
     {
         return __('That colour has just been taken. Choose another.');
+    }
+
+    /**
+     * What to say when every colour is taken.
+     */
+    public static function familyFull(): string
+    {
+        return __('Your family already has :most people, which is the most Planner can hold.', ['most' => count(PersonColour::cases())]);
     }
 
     /**
