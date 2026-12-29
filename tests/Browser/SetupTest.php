@@ -5,6 +5,7 @@ use App\Models\Family;
 use App\Models\Invite;
 use App\Models\Person;
 use App\Models\User;
+use Tests\Support\FakeSmtpServer;
 
 /** The sideways scroll of a page, which should be none. */
 function sidewaysScroll(mixed $page): int
@@ -13,6 +14,8 @@ function sidewaysScroll(mixed $page): int
 }
 
 test('the first person sets up their account, family and everyone in it, and lands in the app', function (string $visit) {
+    config(['mail.default' => 'log']);
+
     $page = $visit('/')
         ->assertPathIs('/setup')
         ->assertSee('Step 1 of 3')
@@ -187,3 +190,33 @@ test('the browser\'s back button keeps what was entered, and can\'t reopen setup
         ->assertPathIs('/today')
         ->assertNoJavaScriptErrors();
 });
+
+test('the last page says who was emailed', function (?string $behaviour, string $message) {
+    Family::factory()->addingPeople()->create();
+    $this->actingAs(Person::factory()->for(User::factory())->create(['name' => 'Sam'])->user);
+
+    foreach (['Priya', 'Nora'] as $name) {
+        Family::change(fn (Family $family) => $family->listPerson(['name' => $name, 'role' => 'adult', 'email' => strtolower($name).'@example.com']));
+    }
+
+    $server = FakeSmtpServer::useForEmailBehaving($behaviour);
+
+    try {
+        $page = visitOnPhone('/setup/people')
+            ->click('Finish')
+            ->assertPathIs('/setup/ready')
+            ->assertSee($message)
+            ->assertVisible('button[aria-label="Copy invite link for Priya"]')
+            ->assertVisible('button[aria-label="Copy invite link for Nora"]')
+            ->assertNoAccessibilityIssues()
+            ->assertNoJavaScriptErrors();
+    } finally {
+        $server?->stop();
+    }
+
+    expect(sidewaysScroll($page))->toBe(0);
+})->with([
+    'everyone' => ['unencrypted', 'We’ve emailed everyone an invite. You can also copy a link and send it yourself.'],
+    'nobody' => [null, 'The emails couldn’t be sent, so send each person their link. Each one works once, for 7 days.'],
+    'not Priya' => ['rejects-priya', 'We couldn’t email Priya, so send them their link yourself. Everyone else has been emailed an invite.'],
+]);

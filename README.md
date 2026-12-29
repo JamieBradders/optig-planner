@@ -44,6 +44,42 @@ npx playwright install chromium
 composer ci:check
 ```
 
+## Setting up email
+
+Email is optional. Planner uses it for invites and password reset links. Without it, an adult can copy an invite's link and send it themselves.
+
+Any provider that offers SMTP works:
+
+| Setting             | Postmark                     | Resend                       | Other providers                   |
+| ------------------- | ---------------------------- | ---------------------------- | --------------------------------- |
+| `MAIL_HOST`         | `smtp.postmarkapp.com`       | `smtp.resend.com`            | Such as `smtp.fastmail.com`       |
+| `MAIL_PORT`         | `587`                        | `587`                        | Usually `587`, sometimes `465`    |
+| `MAIL_USERNAME`     | Your server API token        | `resend`                     | Usually your email address        |
+| `MAIL_PASSWORD`     | The same server API token    | Your API key                 | Your password, or an app password |
+| `MAIL_FROM_ADDRESS` | An address you can send from | An address you can send from | Usually your email address        |
+
+If you can, use a key that can only send email, or an app password.
+
+Add the settings to `.env`, with single quotes around the username and password in case they contain special characters:
+
+```sh
+MAIL_HOST=smtp.example.com
+MAIL_PORT=587
+MAIL_USERNAME='you@example.com'
+MAIL_PASSWORD='your password or API key'
+MAIL_FROM_ADDRESS=planner@example.com
+```
+
+Emails come from "OptiGo Planner" unless you change `MAIL_FROM_NAME`.
+
+### Check that it works
+
+Email turns on once both `MAIL_HOST` and `MAIL_FROM_ADDRESS` are set. If only one is, `php artisan app:check-email-settings` writes which one is missing to the log. `composer dev` runs it for you.
+
+Then invite someone from the Family page. Planner says whether the email was sent. If it wasn't, the log in `storage/logs` says why.
+
+Planner never sends a password over an unencrypted connection to another machine, and it refuses mail servers with a self-signed certificate.
+
 ## Licence
 
 [AGPL-3.0](LICENSE)

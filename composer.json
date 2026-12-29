@@ -54,6 +54,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
+            "@php artisan app:check-email-settings",
             "@php artisan dev"
         ],
         "lint": [

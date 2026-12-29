@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Actions\AcceptInvite;
 use App\Exceptions\InviteDoesNotWork;
 use App\Http\Requests\AcceptInviteRequest;
-use App\Models\Family;
 use App\Models\Invite;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -36,7 +35,6 @@ class InviteController extends Controller
 
         return Inertia::render('invite/join', [
             'token' => $token,
-            'family' => Family::current()->name,
             'sender' => $invite->sender->only(['id', 'name', 'colour']),
             'person' => $invite->person->only(['id', 'name', 'colour', 'role']),
             'email' => $invite->email,

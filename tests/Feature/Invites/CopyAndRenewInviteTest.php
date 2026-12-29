@@ -18,7 +18,7 @@ test('an adult can copy the same link again, and is offered it straight after in
     signInAs(Role::Adult);
 
     $this->post(route('people.store'), ['name' => 'Nora', 'role' => 'teenager', 'email' => 'nora@example.com', 'colour' => 'purple'])
-        ->assertInertiaFlash('toast.message', 'Nora is invited. Send them their link.')
+        ->assertInertiaFlash('toast.message', 'Nora is invited. We’ve emailed them their link.')
         ->assertInertiaFlash('toast.inviteLink', $link = Invite::query()->sole()->url());
 
     expect(linkOnFamilyPage())->toBe($link)
@@ -75,7 +75,7 @@ test('renewing replaces the link, restarts the 7 days and says who sent it', fun
 
     $this->from('/family')->post(route('people.invite.renew', $invite->person))
         ->assertRedirect('/family')
-        ->assertInertiaFlash('toast.message', "The invite for {$invite->person->name} is renewed. Send them their new link, because the old one doesn’t work any more.")
+        ->assertInertiaFlash('toast.message', "The invite for {$invite->person->name} is renewed. We’ve emailed them their new link, because the old one doesn’t work any more.")
         ->assertInertiaFlash('toast.inviteLink', $newLink = $invite->fresh()->url());
 
     expect($newLink)->not->toBe($oldLink)
