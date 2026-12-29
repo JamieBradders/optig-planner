@@ -20,6 +20,35 @@ export const PERSON_COLOURS = [
 
 export type PersonColour = (typeof PERSON_COLOURS)[number];
 
+/** What a colour is called, such as "Sky" or "Deep sky". */
+export function colourName(colour: PersonColour): string {
+    const [name, isDeep] = colour.split('-');
+
+    return isDeep ? `Deep ${name}` : name[0].toUpperCase() + name.slice(1);
+}
+
+/** What someone is allowed to do, and how a form explains it. */
+export const ROLES = {
+    adult: {
+        name: 'Adult',
+        description: 'Can change everything, including people and chores.',
+    },
+    teenager: {
+        name: 'Teenager',
+        description:
+            'Adds events, uses every list and ticks off their own chores.',
+    },
+    child: {
+        name: 'Child',
+        description: 'Has no sign-in. Adults tick things off for them.',
+    },
+};
+
+export type Role = keyof typeof ROLES;
+
+/** The roles in the order a form offers them. */
+export const ROLE_CHOICES: Role[] = ['adult', 'teenager', 'child'];
+
 /** Every colour an avatar, dot or bar can have. Green means the whole family, and grey someone who has been removed. */
 export type Colour = PersonColour | 'family' | 'removed';
 
@@ -27,6 +56,8 @@ export type Person = {
     id: number;
     name: string;
     colour: PersonColour | 'removed';
+    /** Whether they haven't accepted their invite yet. */
+    isInvited?: boolean;
 };
 
 /**

@@ -16,6 +16,7 @@ type ControlProps = {
 export function Field({
     label,
     hint,
+    help,
     error,
     id,
     className,
@@ -24,6 +25,8 @@ export function Field({
     label: string;
     /** A few muted words after the label, such as "Optional". */
     hint?: string;
+    /** What is expected, below the control, such as "At least 8 characters". */
+    help?: string;
     error?: string;
     id?: string;
     className?: string;
@@ -31,23 +34,30 @@ export function Field({
 }) {
     const generatedId = useId();
     const controlId = id ?? generatedId;
+    const helpId = `${controlId}-help`;
     const errorId = `${controlId}-error`;
+    const descriptions = [help && helpId, error && errorId].filter(Boolean);
 
     return (
         <div className={cn('grid min-w-0 content-start gap-1.5', className)}>
             <Label htmlFor={controlId}>
                 {label}
                 {hint && (
-                    <span className="font-normal text-muted-foreground">
+                    <span className="ml-1 font-normal text-muted-foreground">
                         {hint}
                     </span>
                 )}
             </Label>
             {children({
                 id: controlId,
-                'aria-describedby': error ? errorId : undefined,
+                'aria-describedby': descriptions.join(' ') || undefined,
                 'aria-invalid': error ? true : undefined,
             })}
+            {help && (
+                <p id={helpId} className="text-[13px] text-muted-foreground">
+                    {help}
+                </p>
+            )}
             <InputError id={errorId} role="alert" message={error} />
         </div>
     );

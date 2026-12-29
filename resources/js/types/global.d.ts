@@ -1,3 +1,4 @@
+import type { Person } from '@/lib/people';
 import type { Auth } from '@/types/auth';
 
 declare module 'react' {
@@ -11,6 +12,8 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            /** Everyone in the family, or nobody when signed out. */
+            people: Person[];
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

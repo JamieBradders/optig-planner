@@ -10,16 +10,20 @@ import {
     SidebarMenuItem,
     useSidebar,
 } from '@/components/ui/sidebar';
+import { PersonAvatar } from '@/components/person-avatar';
 import { UserAvatar } from '@/components/user-avatar';
 import { UserMenuContent } from '@/components/user-menu-content';
+import { initialsOf } from '@/lib/people';
 
 export function NavUser() {
-    const { auth } = usePage().props;
+    const { auth, people } = usePage().props;
     const { state } = useSidebar();
 
     if (!auth.user) {
         return null;
     }
+
+    const person = people.find(({ id }) => id === auth.personId);
 
     return (
         <SidebarMenu>
@@ -30,10 +34,18 @@ export function NavUser() {
                             className="h-10 font-medium group-data-[collapsible=icon]:p-1! data-[state=open]:bg-sidebar-accent"
                             data-test="sidebar-menu-button"
                         >
-                            <UserAvatar
-                                name={auth.user.name}
-                                className="size-6 text-[10px]"
-                            />
+                            {person ? (
+                                <PersonAvatar
+                                    initials={initialsOf(person, people)}
+                                    colour={person.colour}
+                                    className="size-6 text-[10px]"
+                                />
+                            ) : (
+                                <UserAvatar
+                                    name={auth.user.name}
+                                    className="size-6 text-[10px]"
+                                />
+                            )}
                             <span>{auth.user.name}</span>
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>

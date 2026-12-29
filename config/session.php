@@ -47,7 +47,8 @@ return [
     |
     */
 
-    'encrypt' => env('SESSION_ENCRYPT', false),
+    // Not a setting. A session holds the last address someone opened, which may be an invite's secret link.
+    'encrypt' => true,
 
     /*
     |--------------------------------------------------------------------------

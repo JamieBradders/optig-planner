@@ -12,6 +12,7 @@ const titleWidths = { list: 'md:max-w-170', family: 'md:max-w-190' };
 export function AppSidebarHeader({
     title,
     titleWidth,
+    action,
     breadcrumbs = [],
 }: Omit<AppLayoutProps, 'children'>) {
     return (
@@ -26,16 +27,24 @@ export function AppSidebarHeader({
             {title === undefined ? (
                 <Breadcrumbs breadcrumbs={breadcrumbs} />
             ) : (
-                <h1
+                <div
                     className={cn(
-                        'flex min-h-11 min-w-0 flex-1 items-center text-[22px] leading-[1.3] font-semibold tracking-[-0.02em] wrap-anywhere md:min-h-0',
+                        'flex min-w-0 flex-1 items-center gap-3',
                         titleWidth && titleWidths[titleWidth],
-                        titleWidth &&
-                            'md:mx-auto md:w-full md:text-[34px] md:leading-[1.2] md:font-bold md:tracking-[-0.03em]',
+                        titleWidth && 'md:mx-auto md:w-full',
                     )}
                 >
-                    {title}
-                </h1>
+                    <h1
+                        className={cn(
+                            'flex min-h-11 min-w-0 flex-1 items-center text-[22px] leading-[1.3] font-semibold tracking-[-0.02em] wrap-anywhere md:min-h-0',
+                            titleWidth &&
+                                'md:text-[34px] md:leading-[1.2] md:font-bold md:tracking-[-0.03em]',
+                        )}
+                    >
+                        {title}
+                    </h1>
+                    {action}
+                </div>
             )}
         </header>
     );

@@ -5,16 +5,19 @@ import { cn } from '@/lib/utils';
 
 /**
  * A choice in a form: a whole tile to tap, with a tick once chosen. Give it a colour for a person. Without one it is outlined in black.
+ * A row of short choices, such as days, is centred and has no tick.
  */
 export function ChoiceTile({
     type,
     colour,
+    isShort = false,
     className,
     children,
     ...props
 }: {
     type: 'checkbox' | 'radio';
     colour?: Colour;
+    isShort?: boolean;
     children: ReactNode;
 } & Omit<ComponentProps<'input'>, 'type'>) {
     return (
@@ -25,6 +28,7 @@ export function ChoiceTile({
                 colour
                     ? 'has-checked:bg-person-soft has-checked:ring-person-dot'
                     : 'has-checked:bg-panel-chosen has-checked:ring-primary',
+                isShort && 'justify-center',
                 className,
             )}
         >
@@ -34,10 +38,12 @@ export function ChoiceTile({
                 className="absolute inset-0 size-full cursor-pointer opacity-0"
             />
             {children}
-            <Check
-                aria-hidden="true"
-                className="ml-auto hidden size-4 shrink-0 group-has-checked:block"
-            />
+            {!isShort && (
+                <Check
+                    aria-hidden="true"
+                    className="ml-auto hidden size-4 shrink-0 group-has-checked:block"
+                />
+            )}
         </label>
     );
 }

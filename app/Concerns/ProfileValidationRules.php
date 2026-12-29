@@ -2,6 +2,7 @@
 
 namespace App\Concerns;
 
+use App\Models\Invite;
 use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
@@ -33,7 +34,7 @@ trait ProfileValidationRules
     }
 
     /**
-     * Get the validation rules used to validate user emails.
+     * Get the validation rules used to validate user emails. One that is waiting in an invite is taken too.
      *
      * @return array<int, Unique|ValidationRule|array<mixed>|string>
      */
@@ -47,6 +48,7 @@ trait ProfileValidationRules
             $userId === null
                 ? Rule::unique(User::class)
                 : Rule::unique(User::class)->ignore($userId),
+            Rule::unique(Invite::class)->whereNull('used_at'),
         ];
     }
 }

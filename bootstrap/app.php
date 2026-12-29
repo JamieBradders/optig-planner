@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\KeepToSetupSteps;
+use App\Http\Middleware\RedirectToSetup;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,8 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['sidebar_state']);
 
+        $middleware->append(RedirectToSetup::class);
+
         $middleware->web(append: [
             HandleInertiaRequests::class,
+            KeepToSetupSteps::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
     })

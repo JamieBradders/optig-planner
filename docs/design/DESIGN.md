@@ -36,7 +36,7 @@ layout:
   'family-width': '760px'
   'dialog-width': '460px'
   'confirm-width': '420px'
-  'setup-width': '420px'
+  'setup-width': '384px'
   'week-hour': '48px'
   'month-cell': 'min 138px high'
 ---
@@ -70,6 +70,10 @@ Agreed after the pictures were drawn. Where a picture disagrees with this list, 
 - **Whoever added an event** can change it. The note in `calendar-phone-teenager` becomes "Adults, people who are going
   and whoever added this can change it."
 - **Coming up** includes one-off all-day events for Everyone, not only yearly ones.
+- **Skipping step 3 of setup:** Finish reads "Skip for now" until someone is listed or typed. If nobody was invited, it opens
+  Today instead of the last page.
+- **Setup, sign-in, invites and passwords** share one look, not the one drawn: a white page with a narrow column (384px) in the
+  middle, and the logo, a 20px title and a sentence centred above the form. There is no card, on phones or desktop.
 - **Editing a grocery item** isn't drawn. Use the layout of `lists-phone-edit` with name, amount and aisle.
 
 ## Principles
@@ -114,7 +118,7 @@ Agreed after the pictures were drawn. Where a picture disagrees with this list, 
 - **Edit pencils** on rows are always visible on touch screens. With a mouse, they appear when the row is
   hovered or the pencil has focus.
 - **Undo or confirm:** clearing or deleting list items happens at once and offers Undo. Everything else
-  that can't be undone asks first.
+  that can't be undone asks first, except renewing an invite. That happens at once, because the new link can simply be sent.
 
 ## Navigation
 
@@ -208,8 +212,8 @@ boxes, which stay visible. The server **MUST** enforce these rules too.
 2. Creating the first account closes setup for good. That person is an adult.
 3. After that, the only way to get an account is an invite from an adult.
 
-- **Unfinished setup:** the account is made at step 1. Until step 2 is saved, that adult always returns to it. Invites are
-  sent on Finish, not as people are added.
+- **Unfinished setup:** the account is made at step 1. Until step 2 is saved, that adult always returns to it, and
+  then to step 3 until it is finished or skipped. Invites are sent on Finish, not as people are added.
 - **Setup** has three steps: your account, your family (name, time zone, first day of the week), and who's in
   it. The last step can be skipped. It ends with a link to copy for each person invited.
 - **Invites** work once and expire after 7 days. The email address is fixed by the invite. A used or expired
@@ -222,8 +226,7 @@ boxes, which stay visible. The server **MUST** enforce these rules too.
   need HTTPS, or `localhost`, and the app's own address. People manage them in Your account, beside two-factor sign-in.
   Setup and invites always ask for a password.
 - **Sign in** never offers sign-up. It says to ask an adult for an invite.
-- **Layout:** white page and left-aligned logo on phones. On desktop, a white card on `sidebar` fill with the
-  logo centred above.
+- **Layout:** a centred column on a white page, without a card. See "Added after the screens".
 - Password fields have a Show button and no second "confirm" field. At least 8 characters.
 
 ## Words

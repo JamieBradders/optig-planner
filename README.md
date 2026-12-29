@@ -16,7 +16,7 @@ It's designed for phones first, and will work without email or any outside servi
 
 ## Where it's up to
 
-The look, the shared controls and the navigation are in place. The pages themselves are still empty.
+You can set up a family, sign in, and see and add people. The other pages are still empty.
 
 There's no release to install yet. Instructions for installing, updating and backing up will be here when there is.
 
@@ -28,6 +28,14 @@ You'll need PHP 8.4, Composer and Node 22.
 composer setup
 composer dev
 ```
+
+To fill it with the family from the design pictures, run this. It deletes everything in your development database first.
+
+```sh
+php artisan migrate:fresh --seed
+```
+
+Then sign in as `sam@example.com` (an adult) or `nora@example.com` (a teenager), with the password `password`.
 
 To run the checks, install the test browser once, then:
 
