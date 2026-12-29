@@ -138,6 +138,8 @@ test('the time zone is taken from the browser', function (string $browser, strin
 })->with([
     'a city' => ['America/New_York', 'America/New_York', 'New York'],
     'a city browsers know by an older name' => ['Asia/Kolkata', 'Asia/Kolkata', 'Kolkata'],
+    'Chuuk, by its older name' => ['Pacific/Chuuk', 'Pacific/Chuuk', 'Chuuk'],
+    'Pohnpei, by its older name' => ['Pacific/Pohnpei', 'Pacific/Pohnpei', 'Pohnpei'],
 ]);
 
 test('someone who claims too late is told how to get in', function () {

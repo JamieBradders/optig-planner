@@ -10,7 +10,7 @@ use Illuminate\Validation\Rule;
 class NameFamilyRequest extends FormRequest
 {
     /**
-     * Get the validation rules that apply to the request. Browsers may give a time zone its older name, so those are accepted too.
+     * Get the validation rules that apply to the request. A device can be set to a time zone that isn't a city, such as Etc/GMT+5, so those are accepted too.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */

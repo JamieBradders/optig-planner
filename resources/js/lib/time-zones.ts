@@ -1,6 +1,6 @@
 import { useBrowserValue } from '@/hooks/use-browser-value';
 
-/** Cities that some browsers still give their older name. */
+/** Cities that some browsers still give their older name. Not every server knows those names, so they are never sent. */
 const RENAMED: Record<string, string> = {
     'Africa/Asmera': 'Africa/Asmara',
     'America/Buenos_Aires': 'America/Argentina/Buenos_Aires',
@@ -20,6 +20,8 @@ const RENAMED: Record<string, string> = {
     'Etc/UTC': 'UTC',
     'Europe/Kiev': 'Europe/Kyiv',
     'Pacific/Enderbury': 'Pacific/Kanton',
+    'Pacific/Ponape': 'Pacific/Pohnpei',
+    'Pacific/Truk': 'Pacific/Chuuk',
 };
 
 type City = { timeZone: string; city: string };

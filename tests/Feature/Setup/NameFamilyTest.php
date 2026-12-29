@@ -111,13 +111,14 @@ test('any time zone can be chosen', function () {
                 && $zones->contains('UTC')));
 });
 
-test('an older name that a browser may still give its time zone is accepted', function (string $timezone) {
+// The page swaps older names of cities for new ones, because not every server knows them.
+test('a time zone that is not a city is accepted', function (string $timezone) {
     $this->actingAs(adultHalfwayThroughSetup())
         ->put('/setup/family', familyDetails(['timezone' => $timezone]))
         ->assertSessionHasNoErrors();
 
     expect(Family::current()->timezone)->toBe($timezone);
-})->with(['Asia/Calcutta', 'Europe/Kiev', 'Etc/UTC']);
+})->with(['Etc/UTC', 'Etc/GMT+5']);
 
 test('naming the family says what to fix', function (array $details, string $field, string $message) {
     $this->actingAs(adultHalfwayThroughSetup())
