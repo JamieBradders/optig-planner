@@ -19,21 +19,18 @@ const ABILITIES: Record<Exclude<Role, 'child'>, string> = {
 
 export default function Join({
     token,
-    family,
     sender,
     person,
     email,
     passwordRules,
 }: {
     token: string;
-    family: string;
     sender: Person;
     person: Person & { role: Exclude<Role, 'child'> };
     email: string;
     passwordRules: string;
 }) {
-    // "The Taylor family" reads better as "Join the Taylor family".
-    const title = `Join ${family.replace(/^The /, 'the ')}`;
+    const title = 'Join your family';
     const avatarClass = 'size-12 text-[17px]';
 
     return (

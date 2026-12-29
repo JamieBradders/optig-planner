@@ -13,21 +13,24 @@ class FinishSetup
      * Add everyone listed in the third step of setup, invite those who will sign in, and close setup for good. Nobody else can have
      * been added since the list was made, because the rest of Planner is closed until now.
      *
-     * @return bool Whether anyone was invited
+     * @return list<Person> Who was invited
      */
-    public function finish(Person $adult): bool
+    public function finish(Person $adult): array
     {
-        return Family::change(function (Family $family) use ($adult): bool {
-            $isAnyoneInvited = false;
+        return Family::change(function (Family $family) use ($adult): array {
+            $invited = [];
 
             foreach ($family->people_to_add ?? [] as $details) {
                 $person = $this->addPerson->add([...$details, 'email' => $details['email'] ?? ''], $adult);
-                $isAnyoneInvited = $isAnyoneInvited || $person->invite !== null;
+
+                if ($person->invite !== null) {
+                    $invited[] = $person;
+                }
             }
 
             $family->people_to_add = null;
 
-            return $isAnyoneInvited;
+            return $invited;
         });
     }
 }

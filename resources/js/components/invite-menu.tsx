@@ -38,7 +38,7 @@ export function InviteMenu({ person, link }: { person: Person; link: string }) {
                         })
                     }
                 >
-                    Renew invite
+                    Send invite again
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

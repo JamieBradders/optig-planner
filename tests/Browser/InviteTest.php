@@ -24,7 +24,7 @@ function rememberCopies(mixed $page): void
 
 test('an invited person joins with their link', function (string $visit) {
     $page = $visit($this->invite->url())
-        ->assertSeeIn('main > * h1', 'Join the Taylor family')
+        ->assertSeeIn('main > * h1', 'Join your family')
         ->assertSee('Sam invited you to Planner. You’ll be able to add events, use every list and tick off your chores.')
         ->assertSee('nora@example.com')
         ->assertValue('#name', 'Nora')
@@ -70,7 +70,7 @@ test('someone signed in as another person signs out and comes back to the invite
         ->assertSee('This invite is for Nora, but you’re signed in as Sam.')
         ->assertNoAccessibilityIssues()
         ->click('Sign out')
-        ->assertSeeIn('main > * h1', 'Join the Taylor family')
+        ->assertSeeIn('main > * h1', 'Join your family')
         ->assertNoJavaScriptErrors();
 
     $this->assertGuest();
@@ -88,7 +88,7 @@ test('an adult invites someone and copies their link', function (string $visit) 
         ->fill('#person-email', 'alex@example.com')
         ->click('[role="dialog"] button[type="submit"]')
         ->assertNotPresent('[role="dialog"]')
-        ->assertSee('Alex is invited. Send them their link.');
+        ->assertSee('Alex is invited. We’ve emailed them their link.');
     $page->click('[data-sonner-toast] button[data-action]')
         ->assertSee('Invite link copied.')
         ->assertNoJavaScriptErrors();
@@ -101,7 +101,7 @@ test('the offer to copy a link is easy to tap on a phone, and leaves the tabs un
 
     $page = visitOnPhone('/family')
         ->click('main ul button[aria-label="Actions for Nora"]')
-        ->click('Renew invite')
+        ->click('Send invite again')
         ->assertSee('The invite for Nora is renewed.');
     waitForAnimations($page);
 
@@ -125,13 +125,15 @@ test('an adult copies and renews the link of someone who has not joined', functi
     expect($page->script('window.copied'))->toBe($oldLink);
 
     $page->click($menu)
-        ->click('Renew invite')
+        ->click('Send invite again')
         ->assertSee('The invite for Nora is renewed.')
         ->assertScript("document.querySelectorAll('[data-sonner-toast] button[data-action]').length", 1)
         ->click($menu)
         ->click('Copy invite link')
-        ->assertNotPresent('[role="menu"]')
-        ->assertNoAccessibilityIssues()
+        ->assertNotPresent('[role="menu"]');
+    // The earlier message is hard to read while it fades behind the new one.
+    waitForAnimations($page);
+    $page->assertNoAccessibilityIssues()
         ->assertNoJavaScriptErrors();
 
     expect($page->script('window.copied'))->not->toBe($oldLink)->toBe($this->invite->fresh()->url());

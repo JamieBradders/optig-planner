@@ -74,6 +74,8 @@ Agreed after the pictures were drawn. Where a picture disagrees with this list, 
   Today instead of the last page.
 - **Setup, sign-in, invites and passwords** share one look, not the one drawn: a white page with a narrow column (384px) in the
   middle, and the logo, a 20px title and a sentence centred above the form. There is no card, on phones or desktop.
+- **The invite page** is titled "Join your family", not "Join the Taylor family". A family name can be anything, and "Join
+  Bradley" reads wrongly.
 - **Editing a grocery item** isn't drawn. Use the layout of `lists-phone-edit` with name, amount and aisle.
 
 ## Principles

@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Enums\Role;
+use App\Mail\EmailDelivery;
 use Database\Factories\UserFactory;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,6 +16,7 @@ use Illuminate\Support\Carbon;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use SensitiveParameter;
 
 /**
  * @property int $id
@@ -51,6 +54,16 @@ class User extends Authenticatable implements PasskeyUser
     public function isAdult(): bool
     {
         return $this->person?->role === Role::Adult;
+    }
+
+    /**
+     * Email the user a link to choose a new password. A failure is only logged, as telling the visitor would show that the account exists.
+     *
+     * @param  string  $token
+     */
+    public function sendPasswordResetNotification(#[SensitiveParameter] $token): void
+    {
+        EmailDelivery::attempt(fn () => $this->notify(new ResetPassword($token)));
     }
 
     /**

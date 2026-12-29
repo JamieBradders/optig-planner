@@ -43,12 +43,11 @@ function assertDoesNotWork(string $link): void
         ->and(User::query()->count())->toBe($accounts);
 }
 
-test('the link shows the family, who sent it and the email address, and nobody else', function () {
+test('the link shows who sent it and the email address, and nobody else', function () {
     Person::factory()->create(['name' => 'Theo', 'role' => Role::Child, 'colour' => PersonColour::Orange]);
 
     $this->get($this->invite->url())->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('invite/join')
-        ->where('family', 'The Taylor family')
         ->where('sender', ['id' => $this->sam->id, 'name' => 'Sam', 'colour' => 'sky'])
         ->where('person', ['id' => $this->nora->id, 'name' => 'Nora', 'colour' => 'purple', 'role' => 'teenager'])
         ->where('email', 'nora@example.com')

@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\EmailInvites;
 use App\Actions\FinishSetup;
 use App\Http\Requests\AddPersonInSetupRequest;
+use App\Mail\EmailDelivery;
 use App\Models\Family;
 use App\Models\Person;
 use Illuminate\Http\RedirectResponse;
@@ -54,15 +56,20 @@ class SetupPeopleController extends Controller
     }
 
     /**
-     * Add everyone on the list, which closes setup.
+     * Add everyone on the list, which closes setup, then email their invites.
      */
-    public function finish(Request $request, FinishSetup $finishSetup): RedirectResponse
+    public function finish(Request $request, FinishSetup $finishSetup, EmailInvites $emailInvites): RedirectResponse
     {
-        if (! $finishSetup->finish($this->adult($request))) {
+        $invited = $finishSetup->finish($this->adult($request));
+
+        if ($invited === []) {
             return to_route('today');
         }
 
-        $request->session()->put(SetupReadyController::SESSION_KEY, true);
+        $request->session()->put(SetupReadyController::SESSION_KEY, [
+            'isEmailOn' => EmailDelivery::isOn(),
+            'emailed' => $emailInvites->sendAll($invited),
+        ]);
 
         return to_route('setup.ready');
     }
